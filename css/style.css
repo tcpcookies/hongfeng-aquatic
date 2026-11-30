@@ -329,8 +329,11 @@ li { margin-bottom: .45em; }
 .product-card { display: flex; flex-direction: column; }
 .product-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  /* source photos are 3:4 portrait — keep close to native so boxed
+     product is not cropped down to a strip of ice */
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 42%;
   background: var(--sea);
 }
 .product-card .body { padding: 20px 20px 22px; flex: 1; display: flex; flex-direction: column; }
@@ -658,14 +661,14 @@ details.qa .a p:last-child { margin-bottom: 0; }
 /* ---------------- Responsive ---------------- */
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 38px; }
-  .hero-figure img { aspect-ratio: 4 / 3; }
+  .hero-figure img { aspect-ratio: 4 / 5; max-height: 560px; }
   .hero-badge { left: 14px; bottom: 14px; }
   .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .split { grid-template-columns: 1fr; gap: 32px; }
   .split.reverse .split-media { order: 0; }
-  .split-media img { aspect-ratio: 4 / 3; }
+  .split-media img { aspect-ratio: 4 / 5; max-height: 560px; }
   .contact-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .trust-inner { grid-template-columns: repeat(2, 1fr); }
